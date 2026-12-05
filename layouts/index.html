@@ -1,0 +1,167 @@
+{{ define "main" }}
+<div class="layout" id="top">
+{{ partial "sidebar-left.html" . }}
+<main class="col col-center">
+<section class="hero-banner" id="hero-banner" aria-roledescription="carousel" aria-label="Club CTP hero banner">
+            <div class="hero-viewport">
+              <figure class="hero-slide is-active">
+                <a class="hero-link" href="#welcome">
+                  <picture style="display:contents"><source media="(max-width: 800px)" srcset="/assets/hero/espirito-santo-brazil-1991-800.jpg" /><img src="/assets/hero/espirito-santo-brazil-1991.jpg" srcset="/assets/hero/espirito-santo-brazil-1991-800.jpg 800w, /assets/hero/espirito-santo-brazil-1991.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="Espírito Santo, Brazil, May 29, 1991" width="1920" height="1080" /></picture>
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#welcome" tabindex="-1">
+                  <picture style="display:contents"><source media="(max-width: 800px)" data-srcset="/assets/hero/ufo-airport-2-800.jpg" /><img data-src="/assets/hero/ufo-airport-2.jpg" data-srcset="/assets/hero/ufo-airport-2-800.jpg 800w, /assets/hero/ufo-airport-2.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="UFO over airport, second view" width="1920" height="1080" /></picture>
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#welcome" tabindex="-1">
+                  <picture style="display:contents"><source media="(max-width: 800px)" data-srcset="/assets/hero/ovnimoon-ufo-mountains-800.jpg" /><img data-src="/assets/hero/ovnimoon-ufo-mountains.jpg" data-srcset="/assets/hero/ovnimoon-ufo-mountains-800.jpg 800w, /assets/hero/ovnimoon-ufo-mountains.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="Silver disc UFO over snow-capped mountains" width="1920" height="1080" /></picture>
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#welcome" tabindex="-1">
+                  <picture style="display:contents"><source media="(max-width: 800px)" data-srcset="/assets/hero/ufo-metallic-sphere-clouds-800.jpg" /><img data-src="/assets/hero/ufo-metallic-sphere-clouds.jpg" data-srcset="/assets/hero/ufo-metallic-sphere-clouds-800.jpg 800w, /assets/hero/ufo-metallic-sphere-clouds.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="Metallic sphere craft in a cloudy blue sky" width="1920" height="1080" /></picture>
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#welcome" tabindex="-1">
+                  <picture style="display:contents"><source media="(max-width: 800px)" data-srcset="/assets/hero/hero-city-portal-800.jpg" /><img data-src="/assets/hero/hero-city-portal.jpg" data-srcset="/assets/hero/hero-city-portal-800.jpg 800w, /assets/hero/hero-city-portal.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="CTPETEAMS, the city portal" width="1920" height="1080" /></picture>
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#welcome" tabindex="-1">
+                  <picture style="display:contents"><source media="(max-width: 800px)" data-srcset="/assets/hero/hero-forum-800.jpg" /><img data-src="/assets/hero/hero-forum.jpg" data-srcset="/assets/hero/hero-forum-800.jpg 800w, /assets/hero/hero-forum.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="CTPETEAMS, the forum" width="1920" height="1080" /></picture>
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#welcome" tabindex="-1">
+                  <picture style="display:contents"><source media="(max-width: 800px)" data-srcset="/assets/hero/ctpenn-hero-network-800.jpg" /><img data-src="/assets/hero/ctpenn-hero-network.jpg" data-srcset="/assets/hero/ctpenn-hero-network-800.jpg 800w, /assets/hero/ctpenn-hero-network.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="CTPENN, the network" width="1920" height="1080" /></picture>
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#welcome" tabindex="-1">
+                  <picture style="display:contents"><source media="(max-width: 800px)" data-srcset="/assets/hero/ctpenn-hero-manifesto-800.jpg" /><img data-src="/assets/hero/ctpenn-hero-manifesto.jpg" data-srcset="/assets/hero/ctpenn-hero-manifesto-800.jpg 800w, /assets/hero/ctpenn-hero-manifesto.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="CTPENN, the manifesto" width="1920" height="1080" /></picture>
+                </a>
+              </figure>
+              <button type="button" class="hero-arrow hero-arrow-prev" id="heroPrev" aria-label="Previous hero image">&#8249;</button>
+              <button type="button" class="hero-arrow hero-arrow-next" id="heroNext" aria-label="Next hero image">&#8250;</button>
+            </div>
+            <div class="hero-bar">
+              <p class="hero-caption" id="heroCaption">Espírito Santo, Brazil, May 29, 1991</p>
+              <div class="hero-controls">
+                <span class="hero-count" id="heroCount" aria-live="polite">Hero 1 of 8</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="block" id="ctp-eos" aria-label="CTP-EOS">
+            <div class="block-title">CTP-EOS: The Disclosure Linux - <span style="font-weight:normal;">Digital gateway to the <a href="https://ctpverse.github.io/" target="_blank" rel="noopener" style="color:inherit;">CTPVerse</a></span></div>
+            <div class="block-body" style="padding:0;">
+              <figure class="ctpeos-banner" style="margin:0;">
+                <a href="https://ctp-eos.github.io/" target="_blank" rel="noopener" aria-label="CTP-EOS — The Operating System, Digital Gateway to the CTPVerse">
+                  <picture style="display:contents"><source media="(max-width: 800px)" srcset="/assets/banners/ctp-eos-banner-800.jpg" /><img src="/assets/banners/ctp-eos-banner.jpg" srcset="/assets/banners/ctp-eos-banner-800.jpg 800w, /assets/banners/ctp-eos-banner.jpg 2048w" sizes="(max-width: 800px) 100vw, 2048px" alt="CTP-EOS — The Operating System, Digital Gateway to the CTPVerse" width="2048" height="512" style="display:block;width:100%;height:auto" /></picture>
+                </a>
+              </figure>
+            </div>
+          </section>
+
+          <section class="block" id="welcome" aria-label="Welcome">
+            <div class="block-title">Welcome to Club CTP</div>
+            <div class="block-body">
+              <p><b>Club CTP is the membership community of the CTPVerse</b>, and the one shared back end that loads into every CTPVerse site. One Club CTP login, one profile across all sites.</p>
+              <p>The front door is free. The principles are public, the CTPVerse sites are open, and the community is here. The Club is the back end you step into. Tiers are about depth, not entry.</p>
+              <p><b>Tesla predicted. Drazen discovered. Resofactor continues.</b></p>
+              <p>CTP is Conscious Translational Physics, the science my late mentor Drazen Premate discovered and the body of work I carry forward as heir and successor to Nikola Tesla. It describes two energy units, C and T, and the processes that render physical reality, which is why consciousness, matter, time, gravity and propulsion all sit downstream of them.</p>
+            </div>
+          </section>
+
+          <section class="block" id="ctpeteams" aria-label="CTPETEAMS">
+            <div class="block-title">CTPETEAMS - <span style="font-weight:normal;">Work and collaborate with friends on various CTP projects!</span></div>
+            <div class="block-body" style="padding:0;">
+              <figure class="ctpeteams-banner" style="margin:0;">
+                <a href="https://ctpeteams.github.io/" target="_blank" rel="noopener" aria-label="CTPETEAMS — Higher Team Management via C-domain">
+                  <picture style="display:contents"><source media="(max-width: 800px)" srcset="/assets/banners/ctpeteams-cover-800.jpg" /><img src="/assets/banners/ctpeteams-cover.jpg" srcset="/assets/banners/ctpeteams-cover-800.jpg 800w, /assets/banners/ctpeteams-cover.jpg 1128w" sizes="(max-width: 800px) 100vw, 1128px" alt="CTPETEAMS — Higher Team Management via C-domain" width="1128" height="191" style="display:block;width:100%;height:auto" /></picture>
+                </a>
+              </figure>
+            </div>
+          </section>
+
+          <section class="block" id="what-is-club-ctp" aria-label="What is Club CTP">
+            <div class="block-title">What is Club CTP?</div>
+            <div class="block-body">
+              <p>Club CTP is the membership community of the CTPVerse. It is also the one shared social-networking back end for the CTPVerse sites, loading into the front end of every site. One login, one profile, across all sites.</p>
+              <p>The back end is in development. The membership structure is set, and it is on this page. Membership opens when the back end opens.</p>
+              <div class="eco" style="margin-top:10px">
+                <div class="cell"><b>One login</b><span>A single Club CTP login across the CTPVerse.</span></div>
+                <div class="cell"><b>One profile</b><span>One member profile, on every site.</span></div>
+                <div class="cell"><b>All sites</b><span>The same back end, loading into every CTPVerse front end.</span></div>
+                <div class="cell"><b>The tiers are the structure</b><span>Depth, not entry. The front door stays free.</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="block" id="tiers" aria-label="Membership tiers">
+            <div class="block-title">Membership Tiers</div>
+            <div class="block-body">
+              <p>The tiers below are the membership structure. Membership opens when the back end opens. There is no signup yet.</p>
+              <ul style="margin:0; padding-left:17px">
+                <li><b>Explorer, Free</b>: the front door, the public principles, the CTPVerse sites, and the community.</li>
+                <li><b>Member, $5/month</b>: CTPSci info, chat rooms, forums, internal networks, product and service discounts (5%).</li>
+                <li><b>Premium, $15/month</b>: enhanced product discounts (10%), partner health and spiritual site discounts, CTP video access, CTP Dating.</li>
+                <li><b>Patron, $50/month</b>: all prior benefits, plus the weekly CTP Health magazine and CTP Positive Television Concepts streaming on Roku and smart devices (15%).</li>
+                <li><b>Founder's Circle, Custom</b>: by invitation. Contact us to join.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="block" id="why-join" aria-label="Why join">
+            <div class="block-title">Why Join</div>
+            <div class="block-body">
+              <ul style="margin:0; padding-left:17px">
+                <li>Support CTP directly.</li>
+                <li>Members know they are supporting the disclosure and funding the science to take it out.</li>
+                <li>Access to the different technologies: CTPETEAMS, CTP Energy Nexus Networking (CTPENN), and the other CTPVerse systems.</li>
+                <li>Tier discounts on CTPVerse products, goods and services.</li>
+                <li>Ownership of the membership: members stake a claim in the work.</li>
+                <li>Every member gets an affiliate ID, programmed into the back end for any CTP affiliate marketing.</li>
+                <li>Event discounts, including future CTP music festivals and big psytrance events. The memberships pay for those discounts, so the membership pays for itself on the events.</li>
+              </ul>
+              <p style="margin-top:10px">Members are part of the venture capital and part of the crowdsourcing. Their dues are the capital that builds the work and their membership is the participation, never equity, never returns, never ownership of the company.</p>
+            </div>
+          </section>
+
+          <section class="block" id="inside" aria-label="Inside the CTPVerse">
+            <div class="block-title">Inside the CTPVerse</div>
+            <div class="block-body">
+              <p>Club CTP sits inside the CTPVerse with the rest of the ecosystem: CTP Energy and the science, CTP Space Systems, CTP-EOS and the software group, CTPETEAMS, CTPENN, CTPIDM, CTP Music, CTP Magazine, FIN-DSP, and the consumer, wellness and infrastructure units.</p>
+              <p>It is not a separate company with a loose association. It is one science with several applications, each one a market the science opens rather than a business that happens to be nearby.</p>
+            </div>
+          </section>
+
+          <section class="block" id="sequence" aria-label="Sequence">
+            <div class="block-title">Sequence</div>
+            <div class="block-body">
+              <p><b>Capital first, research second, craft third.</b> Capital funds operations now and builds the facility; research happens inside that facility and nowhere else; craft follows research. The facility is a requirement on a 200-acre site, and it is not an aspiration.</p>
+              <p>Everything on this site sits on that order. This is not a portfolio of unrelated projects. It is one science with several applications, each one a market the science opens rather than a business that happens to be nearby.</p>
+            </div>
+          </section>
+
+          <section class="block" id="where-to-find" aria-label="Where to find everything">
+            <div class="block-title">Where to Find Everything</div>
+            <div class="block-body">
+              <ul style="margin:0; padding-left:17px">
+                <li>Club CTP on GitHub: <a href="https://github.com/Club-CTP" target="_blank" rel="noopener">github.com/Club-CTP</a></li>
+                <li>Dashboard, report and projections: <a href="https://ctpverse.github.io/" target="_blank" rel="noopener">ctpverse.github.io</a></li>
+                <li>CTP Space Systems: <a href="https://ctp-space-systems.github.io/" target="_blank" rel="noopener">ctp-space-systems.github.io</a></li>
+                <li>CTPETEAMS: <a href="https://ctpeteams.github.io/" target="_blank" rel="noopener">ctpeteams.github.io</a></li>
+                <li>CTPENN: <a href="https://ctpenn.github.io/" target="_blank" rel="noopener">ctpenn.github.io</a></li>
+                <li>Info: <a href="mailto:info@ctp-energy.com">info@ctp-energy.com</a></li>
+                <li>Investors: <a href="mailto:investors@ctp-energy.com">investors@ctp-energy.com</a></li>
+              </ul>
+            </div>
+          </section>
+</main>
+{{ partial "sidebar-right.html" . }}
+</div>
+{{ end }}

@@ -30,10 +30,30 @@
   var heroIdx=0, timer=null;
   var reduceMotion=false;
   try{ reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  /* Mobile delivery: hidden slides carry no src — only data-src/data-srcset —
+     so the browser downloads just the visible slide on load. Hydrate a slide
+     (move its data attributes onto the real ones, <source> first so the phone
+     picks the -800 file) right before it is shown. */
+  function hydrateSlide(s){
+    var pic=s.querySelector('picture');
+    var img=s.querySelector('img');
+    if(!img) return null;
+    if(img.hasAttribute('data-src')){
+      if(pic){
+        var srcEl=pic.querySelector('source');
+        if(srcEl && srcEl.hasAttribute('data-srcset')){ srcEl.setAttribute('srcset',srcEl.getAttribute('data-srcset')); srcEl.removeAttribute('data-srcset'); }
+      }
+      if(img.hasAttribute('data-srcset')){ img.setAttribute('srcset',img.getAttribute('data-srcset')); img.removeAttribute('data-srcset'); }
+      img.setAttribute('src',img.getAttribute('data-src'));
+      img.removeAttribute('data-src');
+    }
+    return img;
+  }
   function showHero(idx,manual){
     var prevSlide=slides[heroIdx];
     heroIdx=(idx+slides.length)%slides.length;
     var nextSlide=slides[heroIdx];
+    hydrateSlide(nextSlide);
     slides.forEach(function(s){
       var link=s.querySelector('a');
       if(s===nextSlide){
@@ -70,20 +90,26 @@
      slide (never the one showing), so the Hero X of 8 counter jumps and
      the rotation never repeats a pattern. The prev / next arrows and
      swipes stay linear through DOM order as well. */
-  function nextHero(){
-    var target=heroIdx;
-    while(target===heroIdx && slides.length>1){ target=Math.floor(Math.random()*slides.length); }
-    var img=slides[target].querySelector('img');
+  /* Hydrate the target, then wait for it to decode before dissolving in
+     (an image that has not decoded yet pops in mid-fade and reads as a chop)
+     — but never stall the rotation on a slow image: 600ms at most. */
+  function showWhenReady(idx,manual){
+    var target=(idx+slides.length)%slides.length;
+    var img=hydrateSlide(slides[target]);
     var done=false;
-    function go(){ if(!done){ done=true; showHero(target,false); } }
-    /* Dissolving into an image that has not decoded yet pops in mid-fade
-       and reads as a chop. Wait for the target to decode first, but never
-       stall the rotation on a slow image — 600ms at most. */
+    function go(){ if(!done){ done=true; showHero(target,manual); } }
     if(img && img.decode){
       var p=null;
       try{ p=img.decode(); }catch(e){}
       if(p && p.then){ p.then(go,go); setTimeout(go,600); } else { go(); }
     } else { go(); }
+  }
+  function nextHero(){
+    var target=heroIdx;
+    while(target===heroIdx && slides.length>1){
+      target=Math.floor(Math.random()*slides.length);
+    }
+    showWhenReady(target,false);
   }
   function stop(){ if(timer){ clearInterval(timer); timer=null; } }
   function start(){
@@ -136,19 +162,6 @@
   banner.addEventListener('focusin',stop);
   banner.addEventListener('focusout',start);
   document.addEventListener('visibilitychange',function(){ if(document.hidden){ stop(); } else { start(); } });
-  /* Warm the cache for every hero image in the background, a few hundred ms
-     apart, so a step never lands on a slide that is still loading. */
-  (function preloadHeroes(){
-    var i=0;
-    function step(){
-      if(i>=slides.length) return;
-      var img=slides[i].querySelector('img'); i++;
-      if(img){ var pre=new Image(); pre.src=img.getAttribute('src'); }
-      setTimeout(step,350);
-    }
-    if(window.requestIdleCallback){ requestIdleCallback(step,{timeout:3000}); }
-    else { setTimeout(step,1500); }
-  })();
-  showHero(0,false);
+  showWhenReady(0,false);
   start();
 })();

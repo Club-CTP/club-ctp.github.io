@@ -3,27 +3,40 @@
    and swaps the image + link. No fade — a plain swap. Starts on CTPVerse. */
 (function(){
   var sites=[
-    {name:'CTPVerse',href:'https://ctpverse.github.io/',img:'/assets/sites/ctpverse-org-avatar.jpg'},
-    {name:'CTP-EOS',href:'https://ctp-eos.github.io/',img:'/assets/sites/ctp-eos-triangle-logo.jpg'},
-    {name:'CTP Magazine',href:'https://ctp-magazine.github.io/',img:'/assets/sites/ctp-magazine-org-avatar.png'},
-    {name:'FIN-DSP',href:'https://fin-dsp.github.io/',img:'/assets/sites/findsp-logo-200x200.jpg'},
-    {name:'CTP Space Systems',href:'https://ctp-space-systems.github.io/',img:'/assets/sites/ctp-space-systems-org-avatar.jpg'},
-    {name:'CTP Music',href:'https://ctp-music.github.io/',img:'/assets/sites/ctp-music-org-avatar.jpg'},
-    {name:'CTPETEAMS',href:'https://ctpeteams.github.io/',img:'/assets/sites/ctpeteams-logo-400.jpg'},
-    {name:'CTP-PSY',href:'https://ctp-psy.github.io/',img:'/assets/sites/ctp-psy-org-avatar.jpg'},
-    {name:'CTP The Great Pyramid Project',href:'https://ctp-tgp.github.io/',img:'/assets/sites/ctptgp-org-avatar.jpg'},
-    {name:'CTPENN',href:'https://ctpenn.github.io/',img:'/assets/sites/ctpenn-org-avatar.jpg'},
-    {name:'CTPIDM',href:'https://ctpidm.github.io/',img:'/assets/sites/ctpidm-org-avatar.jpg'}
+    {name:'CTPVerse',href:'https://ctpverse.github.io/',img:'/assets/sites/ctpverse-org-avatar.jpg',mob:'/assets/sites/ctpverse-org-avatar-800.jpg'},
+    {name:'CTP-EOS',href:'https://ctp-eos.github.io/',img:'/assets/sites/ctp-eos-triangle-logo.jpg',mob:'/assets/sites/ctp-eos-triangle-logo-800.jpg'},
+    {name:'CTP Magazine',href:'https://ctp-magazine.github.io/',img:'/assets/sites/ctp-magazine-org-avatar.png',mob:'/assets/sites/ctp-magazine-org-avatar-800.jpg'},
+    {name:'FIN-DSP',href:'https://fin-dsp.github.io/',img:'/assets/sites/findsp-logo-200x200.jpg',mob:'/assets/sites/findsp-logo-200x200-800.jpg'},
+    {name:'CTP Space Systems',href:'https://ctp-space-systems.github.io/',img:'/assets/sites/ctp-space-systems-org-avatar.jpg',mob:'/assets/sites/ctp-space-systems-org-avatar-800.jpg'},
+    {name:'CTP Music',href:'https://ctp-music.github.io/',img:'/assets/sites/ctp-music-org-avatar.jpg',mob:'/assets/sites/ctp-music-org-avatar-800.jpg'},
+    {name:'CTPETEAMS',href:'https://ctpeteams.github.io/',img:'/assets/sites/ctpeteams-logo-400.jpg',mob:'/assets/sites/ctpeteams-logo-400-800.jpg'},
+    {name:'CTP-PSY',href:'https://ctp-psy.github.io/',img:'/assets/sites/ctp-psy-org-avatar.jpg',mob:'/assets/sites/ctp-psy-org-avatar-800.jpg'},
+    {name:'CTP The Great Pyramid Project',href:'https://ctp-tgp.github.io/',img:'/assets/sites/ctptgp-org-avatar.jpg',mob:'/assets/sites/ctptgp-org-avatar-800.jpg'},
+    {name:'CTPENN',href:'https://ctpenn.github.io/',img:'/assets/sites/ctpenn-org-avatar.jpg',mob:'/assets/sites/ctpenn-org-avatar-800.jpg'},
+    {name:'CTPIDM',href:'https://ctpidm.github.io/',img:'/assets/sites/ctpidm-org-avatar.jpg',mob:'/assets/sites/ctpidm-org-avatar-800.jpg'}
   ];
   var link=document.getElementById('ctpverse-sites-link');
   var img=document.getElementById('ctpverse-sites-img');
   if(!link||!img||sites.length<2) return;
   var idx=0, timer=null;
+  var isMobile=false;
+  try{ isMobile=window.matchMedia('(max-width: 800px)').matches; }catch(e){}
   function show(i){
     idx=i;
     link.href=sites[idx].href;
     link.title=sites[idx].name+' — visit the live site';
-    img.src=sites[idx].img;
+    /* Phones get the -800 file: the <picture> <source> enforces it on first
+       paint, and it is kept in sync here so every rotation stays mobile-size. */
+    var mob=sites[idx].mob;
+    var srcEl=null;
+    if(img.parentElement && img.parentElement.tagName==='PICTURE'){ srcEl=img.parentElement.querySelector('source'); }
+    if(isMobile && mob){
+      if(srcEl){ srcEl.setAttribute('srcset',mob); }
+      img.src=mob;
+    } else {
+      if(srcEl){ srcEl.setAttribute('srcset',mob||sites[idx].img); }
+      img.src=sites[idx].img;
+    }
     img.alt=sites[idx].name;
   }
   function randomNext(){
