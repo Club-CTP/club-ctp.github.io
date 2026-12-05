@@ -118,7 +118,17 @@ This is the standing architecture for Club CTP and for every CTPVerse system tha
 - Club CTP is not a public social network. The public sees the front door; the inside is members only.
 - The Vercel back end is not a second public site. It is the member application, gated by login.
 
-## 8. Open questions — decisions needed
+## 8. Branding
+
+The corporate mark is the circular CTP Energy logo — the LENS logo: a black disc/lens with C at top, T bottom left, P bottom right, ENERGY across the middle, in an alien-encounters-style font. It conveys the entire science — the C, T and P and the physical energy; the disc below is the atom in the outer electron shell, and also the craft in the field that emanates from the craft itself. The logo is both the craft and CTP Energy itself.
+
+It is the CTP Energy logo, NOT the CTP-EOS logo — CTP-EOS is the triangular logo with the letters. Never present the lens logo as the CTP-EOS logo.
+
+Club CTP's own logo slot is still open — Resofactor generates the Club CTP logo himself. The lens logo is the corporate mark the Club sits under, not the Club CTP logo.
+
+File: `~/workspace/ctpverse-dashboard/artwork/ctp-energy-logo.jpg` (640×640).
+
+## 9. Open questions — decisions needed
 
 1. **Payment processor for dues** — which processor bills the paid tiers, and when does billing start?
 2. **Vercel plan step** — the team is on the Hobby plan; the back end is commercial, and the Pro plan ($20/seat/month) is the eventual step. When do we step up?
