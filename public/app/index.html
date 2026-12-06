@@ -1,0 +1,445 @@
+<!doctype html><html lang=en data-theme=ctp-phase-i><head><meta name=generator content="Hugo 0.152.2"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=color-scheme content="light dark"><script>(function(){try{var t,e=null;try{e=new URLSearchParams(window.location.search).get("width")}catch{}if(e==="full"||e==="nuke"){document.documentElement.setAttribute("data-width",e);return}t=localStorage.getItem("ctp-width"),(t==="full"||t==="nuke")&&document.documentElement.setAttribute("data-width",t)}catch{}})()</script><script>(function(){try{var t=["ctp-phase-i","club-ctp-light","club-ctp-medium","club-ctp-medium-dark","club-ctp-dark","calamares","eos","eos-light","eos-medium","eos-medium-dark","eos-dark","space-cadet-light","space-cadet-medium","space-cadet-medium-dark","space-cadet-dark","founder","founder-light","founder-medium","founder-medium-dark","founder-dark","midnight-blue","midnight","ctpeteams","ctpenn","tecknotronic-psy","tecknotronic-matrix","ctpix","cdomain-light","cdomain-medium","cdomain-medium-dark","cdomain-dark","frey-light","frey-medium","frey-medium-dark","frey-dark","light","medium","dark","nuke-dark","matrix","amber","catppuccin","cerulean","synthwave","dracula","nord","cyberpunk","tokyonight","solarized","void-signal","plasma-field","cathode-green","deep-current","convergence","convergence-light","convergence-medium","convergence-medium-dark","convergence-dark","corporate","l-files-dark","l-files-white","l-files-ctp-light","l-files-ctp-medium","l-files-ctp-medium-dark","l-files-ctp-dark"],e=localStorage.getItem("club-ctp-theme");e&&t.indexOf(e)>-1&&document.documentElement.setAttribute("data-theme",e)}catch{}})()</script><title>Club CTP — App Preview (prototype scaffold)</title><meta name=description content="Preview of the Club CTP member app — wall, network, groups, messages. Prototype scaffold with sample data only."><link rel=icon href=favicon.ico><link rel=apple-touch-icon href=assets/branding/club-ctp-logo.png><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap" rel=stylesheet><link rel=stylesheet href=/css/main.min.2734081bde48346ec9d2ed2325ef4053828b17080eef617e2d9991b940a3f68f.css>
+<style>
+.app-proto{background:#0b0b26;color:#e8e8f2;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;line-height:1.45}
+.app-proto .app-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 0 4px}
+.app-proto .app-toolbar .search{flex:1 1 auto;max-width:520px}
+.app-proto .app-toolbar .search input{width:100%}
+.app-proto *{box-sizing:border-box}
+.app-proto a{color:#7aa8ff;text-decoration:none}
+.app-proto a:hover{text-decoration:underline}
+.app-proto button{font-family:inherit;cursor:pointer}
+.app-proto .banner{background:#f59e0b;color:#1a1a1a;text-align:center;font-weight:700;font-size:13px;letter-spacing:.04em;padding:8px 12px}
+.app-proto .brand:hover{text-decoration:none}
+.app-proto .wordmark b{color:#7aa8ff;font-weight:800}
+.app-proto .search{flex:1 1 auto;max-width:520px}
+.app-proto .search input{width:100%;background:#1a1a3d;border:1px solid #2a2a55;border-radius:8px;color:#e8e8f2;padding:9px 12px;font-size:14px;outline:none}
+.app-proto .search input::placeholder{color:#8a8ab0}
+.app-proto .search input:focus{border-color:#3b6cff}
+.app-proto nav .nav-btn{background:transparent;border:0;color:#c9c9e2;font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px;white-space:nowrap}
+.app-proto nav .nav-btn:hover{background:#1a1a3d;color:#fff}
+.app-proto nav .nav-btn.active{background:#2e63f6;color:#fff}
+.app-proto .badge{display:inline-block;background:#2e63f6;color:#fff;border-radius:999px;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 5px;margin-left:4px;vertical-align:1px}
+.app-proto nav .nav-btn.active .badge{background:#fff;color:#2e63f6}
+.app-proto .signin:hover{border-color:#5ED0F0;color:#5ED0F0}
+.app-proto .join:hover{background:#3b6cff}
+.app-proto .more-menu a{display:block;color:#c9c9e2;font-size:14px;font-weight:600;padding:9px 12px;border-radius:7px}
+.app-proto .more-menu a:hover{background:#23234d;color:#fff;text-decoration:none}
+.app-proto .more-menu .menu-note{display:block;color:#8a8ab0;font-size:12px;font-weight:400;padding:8px 12px 4px;border-top:1px solid #2a2a55;margin-top:4px}
+.app-proto .app-layout{max-width:1280px;margin:0 auto;padding:20px;display:grid;grid-template-columns:258px minmax(0,1fr) 300px;gap:20px;align-items:start}
+.app-proto .app-layout.msg-mode{grid-template-columns:258px minmax(0,1fr)}
+.app-proto .app-layout.msg-mode .app-col-right{display:none}
+.app-proto .card{background:#171738;border:1px solid #26264f;border-radius:12px;padding:16px;margin-bottom:20px}
+.app-proto .card h2{font-family:'Orbitron',system-ui,sans-serif;font-size:13px;letter-spacing:.08em;color:#9a9ab8;margin:0 0 12px;text-transform:uppercase}
+.app-proto .card h2 .accent{color:#7aa8ff}
+.app-proto .profile{text-align:center}
+.app-proto .profile .avatar{width:72px;height:72px;border-radius:50%;background:#2e63f6;color:#fff;font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center;margin:2px auto 10px}
+.app-proto .profile h3{margin:0;font-size:18px}
+.app-proto .profile .role{color:#9a9ab8;font-size:13px;margin:2px 0 12px}
+.app-proto .profile .stats{text-align:left;border-top:1px solid #26264f;padding-top:4px}
+.app-proto .profile .stats div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #23234d;font-size:14px}
+.app-proto .profile .stats div:last-child{border-bottom:0}
+.app-proto .profile .stats b{font-weight:700}
+.app-proto .net-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #23234d;font-size:14px}
+.app-proto .net-row:last-child{border-bottom:0}
+.app-proto .net-row b{font-weight:700}
+.app-proto .start-post textarea{width:100%;background:#10102a;border:1px solid #2a2a55;border-radius:10px;color:#e8e8f2;padding:12px;font-size:14px;min-height:64px;resize:vertical;outline:none;font-family:inherit}
+.app-proto .start-post textarea:focus{border-color:#3b6cff}
+.app-proto .post-actions{display:flex;gap:8px;margin-top:10px;align-items:center}
+.app-proto .chip{background:#23234d;border:1px solid #2a2a55;color:#c9c9e2;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+.app-proto .chip:hover{background:#2a2a55;color:#fff}
+.app-proto .post-btn{margin-left:auto;background:#2e63f6;color:#fff;border:0;border-radius:8px;font-size:14px;font-weight:700;padding:9px 20px}
+.app-proto .post-btn:hover{background:#3b6cff}
+.app-proto .fine{color:#8a8ab0;font-size:12px;margin:10px 0 0}
+.app-proto .tabs{display:flex;gap:4px;margin-bottom:16px}
+.app-proto .tabs button{background:transparent;border:0;color:#9a9ab8;font-size:14px;font-weight:600;padding:8px 14px;border-radius:8px}
+.app-proto .tabs button:hover{color:#fff}
+.app-proto .tabs button.active{background:#2e63f6;color:#fff}
+.app-proto .post{background:#171738;border:1px solid #26264f;border-radius:12px;padding:16px;margin-bottom:16px}
+.app-proto .post .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;color:#7aa8ff;border:1px solid #2a2a55;border-radius:5px;padding:3px 7px;margin-bottom:10px}
+.app-proto .post .who{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.app-proto .post .who .avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;flex:0 0 auto}
+.app-proto .post .who h4{margin:0;font-size:15px}
+.app-proto .post .who .sub{color:#9a9ab8;font-size:12px}
+.app-proto .post p{margin:0 0 12px}
+.app-proto .post .actions{display:flex;gap:18px;color:#9a9ab8;font-size:13px;font-weight:600}
+.app-proto .post .actions span{cursor:pointer}
+.app-proto .post .actions span:hover{color:#fff}
+.app-proto .av-blue{background:#2e63f6}
+.app-proto .av-green{background:#2e9e5b}
+.app-proto .av-pink{background:#c24b8a}
+.app-proto .av-orange{background:#d07a1f}
+.app-proto .av-purple{background:#6a4bc2}
+.app-proto .av-teal{background:#1f8a8a}
+.app-proto .view-head{margin:0 0 16px}
+.app-proto .view-head h1{font-family:'Orbitron',system-ui,sans-serif;font-size:20px;margin:0 0 4px;letter-spacing:.03em}
+.app-proto .view-head p{color:#9a9ab8;margin:0;font-size:14px}
+.app-proto .person{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #23234d}
+.app-proto .person:last-child{border-bottom:0}
+.app-proto .person .avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;flex:0 0 auto}
+.app-proto .person .info{flex:1 1 auto;min-width:0}
+.app-proto .person .info h4{margin:0;font-size:15px}
+.app-proto .person .info .sub{color:#9a9ab8;font-size:13px}
+.app-proto .connect{background:transparent;border:1px solid #3b6cff;color:#7aa8ff;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;white-space:nowrap}
+.app-proto .connect:hover{background:#2e63f6;color:#fff;border-color:#2e63f6}
+.app-proto .connect.done{background:#23234d;border-color:#2a2a55;color:#9a9ab8;cursor:default}
+.app-proto .msg-btn{background:transparent;border:1px solid #2a2a55;color:#c9c9e2;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.app-proto .msg-btn:hover{border-color:#3b6cff;color:#fff}
+.app-proto .group-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.app-proto .group-card{background:#171738;border:1px solid #26264f;border-radius:12px;padding:16px}
+.app-proto .group-card .g-top{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.app-proto .group-card .g-ico{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;flex:0 0 auto}
+.app-proto .group-card h4{margin:0;font-size:15px}
+.app-proto .group-card .members{color:#9a9ab8;font-size:13px}
+.app-proto .group-card p{color:#c9c9e2;font-size:14px;margin:0 0 12px}
+.app-proto .group-card .join-btn{width:100%;background:#2e63f6;color:#fff;border:0;border-radius:8px;font-size:14px;font-weight:700;padding:9px 0}
+.app-proto .group-card .join-btn:hover{background:#3b6cff}
+.app-proto .group-card .join-btn.joined{background:#23234d;color:#9a9ab8;cursor:default}
+.app-proto .msg-shell{display:grid;grid-template-columns:280px minmax(0,1fr);gap:0;background:#171738;border:1px solid #26264f;border-radius:12px;overflow:hidden;min-height:520px}
+.app-proto .msg-list{border-right:1px solid #26264f;display:flex;flex-direction:column}
+.app-proto .msg-list h3{font-family:'Orbitron',system-ui,sans-serif;font-size:12px;letter-spacing:.08em;color:#9a9ab8;text-transform:uppercase;margin:0;padding:14px 14px 8px}
+.app-proto .conv{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid #23234d;cursor:pointer;text-align:left;background:transparent;border-top:0;border-left:0;border-right:0;width:100%;color:#e8e8f2}
+.app-proto .conv:hover{background:#1e1e44}
+.app-proto .conv.active{background:#23234d}
+.app-proto .conv .avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;flex:0 0 auto}
+.app-proto .conv .c-info{flex:1 1 auto;min-width:0;text-align:left}
+.app-proto .conv .c-info h4{margin:0;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.app-proto .conv .c-info h4 .time{color:#8a8ab0;font-size:11px;font-weight:400;white-space:nowrap}
+.app-proto .conv .c-info p{margin:2px 0 0;color:#9a9ab8;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-proto .conv .unread{background:#2e63f6;color:#fff;border-radius:999px;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 5px}
+.app-proto .msg-thread{display:flex;flex-direction:column;min-width:0}
+.app-proto .msg-thread .t-head{padding:14px 16px;border-bottom:1px solid #26264f;display:flex;align-items:center;gap:10px}
+.app-proto .msg-thread .t-head .avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff}
+.app-proto .msg-thread .t-head h4{margin:0;font-size:15px}
+.app-proto .msg-thread .t-head .sub{color:#9a9ab8;font-size:12px}
+.app-proto .msg-body{flex:1 1 auto;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.app-proto .bubble{max-width:75%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.45}
+.app-proto .bubble.them{background:#23234d;border-bottom-left-radius:4px;align-self:flex-start}
+.app-proto .bubble.me{background:#2e63f6;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.app-proto .bubble .b-time{display:block;font-size:11px;color:#9a9ab8;margin-top:4px}
+.app-proto .bubble.me .b-time{color:#c9d6ff}
+.app-proto .msg-input{display:flex;gap:8px;padding:12px 14px;border-top:1px solid #26264f}
+.app-proto .msg-input input{flex:1 1 auto;background:#10102a;border:1px solid #2a2a55;border-radius:999px;color:#e8e8f2;padding:10px 14px;font-size:14px;outline:none}
+.app-proto .msg-input input:focus{border-color:#3b6cff}
+.app-proto .msg-input button{background:#2e63f6;color:#fff;border:0;border-radius:999px;font-size:14px;font-weight:700;padding:10px 18px}
+.app-proto .msg-input button:hover{background:#3b6cff}
+.app-proto .notif{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #23234d;align-items:flex-start}
+.app-proto .notif:last-child{border-bottom:0}
+.app-proto .notif .dot{width:9px;height:9px;border-radius:50%;background:#2e63f6;margin-top:6px;flex:0 0 auto}
+.app-proto .notif .dot.read{background:#2a2a55}
+.app-proto .notif p{margin:0;font-size:14px}
+.app-proto .notif .time{color:#8a8ab0;font-size:12px}
+.app-proto .event{padding:10px 0;border-bottom:1px solid #23234d}
+.app-proto .event:last-child{border-bottom:0}
+.app-proto .event .when{color:#7aa8ff;font-size:13px;font-weight:700}
+.app-proto .event h4{margin:2px 0;font-size:14px}
+.app-proto .event .going{color:#9a9ab8;font-size:13px}
+.app-proto footer .foot-brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;color:#e8e8f2;font-size:14px}
+.app-proto .foot-logo{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block;border:2px solid #2a2a55}
+.app-proto footer a{color:#7aa8ff}
+@media (max-width:1020px){.app-proto .app-layout{grid-template-columns:220px minmax(0,1fr)}
+.app-proto .app-col-right{display:none}
+.app-proto .app-layout.msg-mode{grid-template-columns:220px minmax(0,1fr)}
+.app-proto .search{display:none}}
+@media (max-width:760px){.app-proto .app-layout{grid-template-columns:minmax(0,1fr)}
+.app-proto .app-col-left{display:none}
+.app-proto .group-grid{grid-template-columns:1fr}
+.app-proto .msg-shell{grid-template-columns:1fr}
+.app-proto .msg-list{border-right:0;border-bottom:1px solid #26264f}}
+</style></head><body><div class=wrap><header class=site-head><div class=mark aria-hidden=true>CTP</div><div><h1>Club CTP<sup class=tm>™</sup></h1><p class=tagline>The membership community of the CTPVerse — one login, one profile across all sites</p></div><div class="head-right signin-area"><a class=signin-btn href=#>Sign in</a>
+<a class=join-btn href=#>Join</a><div class=signin-note>One login across the CTPVerse · <a href=https://club-ctp.github.io/ target=_blank rel=noopener>Club CTP</a></div></div></header><nav class=nav-strip aria-label="Portal sections"><a href=/>Home</a>
+<a href=/app/>App Preview</a>
+<a href=/#what-is-club-ctp>What is Club CTP?</a>
+<a href=/#tiers>Membership Tiers</a>
+<a href=/#why-join>Why Join</a>
+<button class="btn width-btn" id=widthToggle type=button title="Toggle page width: classic Nuke or full spread">WIDTH: Nuke</button>
+<label class=theme-pick>Theme
+<select id=themeSelect aria-label="Portal theme"><option value=ctp-phase-i selected>CTP Phase I</option><option value=club-ctp-light>Club CTP Light</option><option value=club-ctp-medium>Club CTP Medium</option><option value=club-ctp-medium-dark>Club CTP Medium Dark</option><option value=club-ctp-dark>Club CTP Dark</option><option value=calamares>CTP-EOS Calamares</option><option value=eos>CTP-EOS Cynamic</option><option value=eos-light>CTP-EOS Light</option><option value=eos-medium>CTP-EOS Medium</option><option value=eos-medium-dark>CTP-EOS Medium Dark</option><option value=eos-dark>CTP-EOS Dark</option><option value=space-cadet-light>CTP Space Cadet Light</option><option value=space-cadet-medium>CTP Space Cadet Medium</option><option value=space-cadet-medium-dark>CTP Space Cadet Medium Dark</option><option value=space-cadet-dark>CTP Space Cadet Dark</option><option value=founder>CTP Founder</option><option value=founder-light>CTP Founder Light</option><option value=founder-medium>CTP Founder Medium</option><option value=founder-medium-dark>CTP Founder Medium Dark</option><option value=founder-dark>CTP Founder Dark</option><option value=midnight-blue>CTP Midnight Blue</option><option value=midnight>CTP Midnight</option><option value=ctpeteams>CTPETEAMS</option><option value=ctpenn>CTPENN</option><option value=tecknotronic-psy>CTP Tecknotronic Psy</option><option value=tecknotronic-matrix>CTP Tecknotronic Matrix</option><option value=ctpix>CTPIX</option><option value=cdomain-light>C-domain Light</option><option value=cdomain-medium>C-domain Medium</option><option value=cdomain-medium-dark>C-domain Medium Dark</option><option value=cdomain-dark>C-domain Dark</option><option value=frey-light>Frey Light</option><option value=frey-medium>Frey Medium</option><option value=frey-medium-dark>Frey Medium Dark</option><option value=frey-dark>Frey Dark</option><option value=light>CTP Light</option><option value=medium>CTP Medium</option><option value=dark>CTP Dark</option><option value=nuke-dark>CTP Nuke Dark</option><option value=matrix>CTP Matrix</option><option value=amber>CTP Amber</option><option value=catppuccin>CTP Catppuccin</option><option value=cerulean>CTP Cerulean</option><option value=synthwave>CTP Synthwave</option><option value=dracula>CTP Dracula</option><option value=nord>CTP Nord</option><option value=cyberpunk>CTP Cyberpunk</option><option value=tokyonight>CTP Tokyo Night</option><option value=solarized>CTP Solarized</option><option value=void-signal>CTP Void Signal</option><option value=plasma-field>CTP Plasma Field</option><option value=cathode-green>CTP Cathode Green</option><option value=deep-current>CTP Deep Current</option><option value=convergence>CTP Convergence</option><option value=convergence-light>CTP Convergence Light</option><option value=convergence-medium>CTP Convergence Medium</option><option value=convergence-medium-dark>CTP Convergence Medium Dark</option><option value=convergence-dark>CTP Convergence Dark</option><option value=corporate>CTP Corporate</option><option value=l-files-dark>CTP L-Files News Dark</option><option value=l-files-white>CTP L-Files News Light</option><option value=l-files-ctp-light>CTP L-Files Light</option><option value=l-files-ctp-medium>CTP L-Files Medium</option><option value=l-files-ctp-medium-dark>CTP L-Files Medium Dark</option><option value=l-files-ctp-dark>CTP L-Files Dark</option></select></label></nav>
+<div class="app-proto">
+<div class="banner">PROTOTYPE SCAFFOLD — sample data only. No accounts, no back end yet. Posts and connections reset on reload.</div>
+
+<nav class="app-toolbar" aria-label="App views"><div class="search"><input type="text" placeholder="Search members, groups, posts... (sample)" aria-label="Search (sample)"></div>
+    <button class="nav-btn active" data-nav="wall">Wall</button>
+    <button class="nav-btn" data-nav="network">Network</button>
+    <button class="nav-btn" data-nav="groups">Groups</button>
+    <button class="nav-btn" data-nav="messages">Messages <span class="badge">3</span></button>
+    <button class="nav-btn" data-nav="notifications">Notifications <span class="badge">5</span></button>
+    
+    
+    
+  </nav>
+
+<main class="app-layout" id="layout">
+  <!-- LEFT -->
+  <aside class="app-col-left">
+    <div class="card profile">
+      <div class="avatar">AR</div>
+      <h3>Alex Rivers</h3>
+      <div class="role">Explorer Member · CTP</div>
+      <div class="stats">
+        <div><span>Connections</span><b>128</b></div>
+        <div><span>Groups</span><b>6</b></div>
+        <div><span>Events</span><b>3</b></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>My Network</h2>
+      <div class="net-row"><span>1st degree</span><b>128</b></div>
+      <div class="net-row"><span>2nd degree</span><b>1,204</b></div>
+      <div class="net-row"><span>Groups joined</span><b>6</b></div>
+      <div class="net-row"><span>Events saved</span><b>3</b></div>
+    </div>
+  </aside>
+
+  <!-- CENTER -->
+  <section class="app-col-center">
+    <!-- WALL -->
+    <div class="view" id="view-wall">
+      <div class="card start-post">
+        <h2>Start a Post</h2>
+        <textarea id="composer" placeholder="Share an update with the Club... (sample only)"></textarea>
+        <div class="post-actions">
+          <button class="chip" type="button">Photo</button>
+          <button class="chip" type="button">Project update</button>
+          <button class="chip" type="button">Event</button>
+          <button class="post-btn" id="postBtn" type="button">Post</button>
+        </div>
+        <p class="fine">Sample only — posts live in this page and disappear on reload. No account, no back end yet.</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="active" type="button">All Activity</button>
+        <button type="button">Project Updates</button>
+        <button type="button">Member Posts</button>
+      </div>
+      <div id="feed">
+        <article class="post">
+          <span class="tag">PROJECT UPDATE</span>
+          <div class="who"><div class="avatar av-blue">SO</div><div><h4>Sam Okafor</h4><div class="sub">Project lead · 2h ago</div></div></div>
+          <p>Week 3 of the CTPSci reading circle — we finished the Phase I notes and the group added six new questions to the list. Next session is Saturday; the notes are in the group files for anyone catching up.</p>
+          <div class="actions"><span>Resonate · 24</span><span>Comment · 3</span><span>Share</span></div>
+        </article>
+        <article class="post">
+          <span class="tag">MEMBER POST</span>
+          <div class="who"><div class="avatar av-green">RT</div><div><h4>Rin Tanaka</h4><div class="sub">New member · Yesterday</div></div></div>
+          <p>New to Club CTP — hello from the Pacific side. I joined for the reading circle and stayed for the people. What should a new member read first?</p>
+          <div class="actions"><span>Resonate · 57</span><span>Comment · 9</span><span>Share</span></div>
+        </article>
+        <article class="post">
+          <span class="tag">PROJECT UPDATE</span>
+          <div class="who"><div class="avatar av-pink">KA</div><div><h4>Kit Alvarez</h4><div class="sub">Member · 2 days ago</div></div></div>
+          <p>The disclosure reading list grew by six items this week — three articles, two talks, one documentary. The full list is pinned in the Disclosure Network group.</p>
+          <div class="actions"><span>Resonate · 33</span><span>Comment · 4</span><span>Share</span></div>
+        </article>
+      </div>
+    </div>
+
+    <!-- NETWORK -->
+    <div class="view" id="view-network" hidden>
+      <div class="view-head"><h1>Network</h1><p>Your connections and people to connect with — sample data.</p></div>
+      <div class="card">
+        <h2>Manage my network</h2>
+        <div class="net-row"><span>1st degree connections</span><b>128</b></div>
+        <div class="net-row"><span>2nd degree</span><b>1,204</b></div>
+        <div class="net-row"><span>Pending invitations</span><b>4</b></div>
+      </div>
+      <div class="card">
+        <h2>Your connections</h2>
+        <div class="person"><div class="avatar av-blue">SO</div><div class="info"><h4>Sam Okafor</h4><div class="sub">Project lead · CTPSci Readers</div></div><button class="msg-btn" type="button">Message</button></div>
+        <div class="person"><div class="avatar av-green">RT</div><div class="info"><h4>Rin Tanaka</h4><div class="sub">New member · Disclosure Network</div></div><button class="msg-btn" type="button">Message</button></div>
+        <div class="person"><div class="avatar av-pink">KA</div><div class="info"><h4>Kit Alvarez</h4><div class="sub">Member · Disclosure Network</div></div><button class="msg-btn" type="button">Message</button></div>
+        <div class="person"><div class="avatar av-orange">DC</div><div class="info"><h4>Dana Cole</h4><div class="sub">CTPSci Readers · 12 mutual</div></div><button class="msg-btn" type="button">Message</button></div>
+        <div class="person"><div class="avatar av-purple">LP</div><div class="info"><h4>Leo Park</h4><div class="sub">CTP Energy Builders · 8 mutual</div></div><button class="msg-btn" type="button">Message</button></div>
+        <div class="person"><div class="avatar av-teal">ARU</div><div class="info"><h4>Ana Ruiz</h4><div class="sub">Disclosure Network · 21 mutual</div></div><button class="msg-btn" type="button">Message</button></div>
+      </div>
+      <div class="card">
+        <h2>People to connect with</h2>
+        <div class="person"><div class="avatar av-purple">MC</div><div class="info"><h4>Maya Chen</h4><div class="sub">CTPSci Readers · 5 mutual</div></div><button class="connect" type="button">Connect</button></div>
+        <div class="person"><div class="avatar av-teal">JW</div><div class="info"><h4>Jonas Weber</h4><div class="sub">Disclosure Network · 9 mutual</div></div><button class="connect" type="button">Connect</button></div>
+        <div class="person"><div class="avatar av-orange">PN</div><div class="info"><h4>Priya Nair</h4><div class="sub">CTP Energy Builders · 3 mutual</div></div><button class="connect" type="button">Connect</button></div>
+        <div class="person"><div class="avatar av-blue">TB</div><div class="info"><h4>Tom Becker</h4><div class="sub">CTP Music · 14 mutual</div></div><button class="connect" type="button">Connect</button></div>
+        <div class="person"><div class="avatar av-green">ES</div><div class="info"><h4>Elena Sousa</h4><div class="sub">CTP-EOS Users · 7 mutual</div></div><button class="connect" type="button">Connect</button></div>
+      </div>
+    </div>
+
+    <!-- GROUPS -->
+    <div class="view" id="view-groups" hidden>
+      <div class="view-head"><h1>Groups</h1><p>Groups you're in and groups to discover — sample data.</p></div>
+      <div class="card">
+        <h2>Groups you're in</h2>
+        <div class="person"><div class="avatar av-blue" style="border-radius:12px">CR</div><div class="info"><h4>CTPSci Reading Circle</h4><div class="sub">48 members · Weekly reading circle</div></div><button class="msg-btn" type="button">Open</button></div>
+        <div class="person"><div class="avatar av-pink" style="border-radius:12px">DN</div><div class="info"><h4>Disclosure Network</h4><div class="sub">112 members · News and documents</div></div><button class="msg-btn" type="button">Open</button></div>
+        <div class="person"><div class="avatar av-green" style="border-radius:12px">EB</div><div class="info"><h4>CTP Energy Builders</h4><div class="sub">86 members · Projects and prototypes</div></div><button class="msg-btn" type="button">Open</button></div>
+      </div>
+      <h2 style="font-family:'Orbitron',system-ui,sans-serif;font-size:13px;letter-spacing:.08em;color:#9a9ab8;text-transform:uppercase;margin:4px 0 12px">Discover more groups</h2>
+      <div class="group-grid">
+        <div class="group-card">
+          <div class="g-top"><div class="g-ico av-teal">MU</div><div><h4>CTP Music</h4><div class="members">64 members</div></div></div>
+          <p>Music made with and about CTP — sharing tracks and listening sessions.</p>
+          <button class="join-btn" type="button">Join group</button>
+        </div>
+        <div class="group-card">
+          <div class="g-top"><div class="g-ico av-purple">EO</div><div><h4>CTP-EOS Users</h4><div class="members">93 members</div></div></div>
+          <p>The Disclosure Linux — installs, tips and troubleshooting.</p>
+          <button class="join-btn" type="button">Join group</button>
+        </div>
+        <div class="group-card">
+          <div class="g-top"><div class="g-ico av-orange">NW</div><div><h4>New Member Welcome</h4><div class="members">36 members</div></div></div>
+          <p>New here? Start here — introductions and first steps.</p>
+          <button class="join-btn" type="button">Join group</button>
+        </div>
+        <div class="group-card">
+          <div class="g-top"><div class="g-ico av-blue">PS</div><div><h4>CTP Psy</h4><div class="members">57 members</div></div></div>
+          <p>Consciousness, perception and the C-domain — open discussion.</p>
+          <button class="join-btn" type="button">Join group</button>
+        </div>
+        <div class="group-card">
+          <div class="g-top"><div class="g-ico av-green">MA</div><div><h4>CTP Magazine Readers</h4><div class="members">141 members</div></div></div>
+          <p>Discussing the Magazine's stories — science, space, disclosure and more.</p>
+          <button class="join-btn" type="button">Join group</button>
+        </div>
+        <div class="group-card">
+          <div class="g-top"><div class="g-ico av-pink">GP</div><div><h4>Great Pyramid Project</h4><div class="members">29 members</div></div></div>
+          <p>Following the Great Pyramid Project — the civilization-scale campus.</p>
+          <button class="join-btn" type="button">Join group</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="view" id="view-messages" hidden>
+      <div class="view-head"><h1>Messages</h1><p>Your conversations — sample data only, no sending.</p></div>
+      <div class="msg-shell">
+        <div class="msg-list">
+          <h3>Conversations</h3>
+          <button class="conv active" type="button" data-thread="dana">
+            <div class="avatar av-orange">DC</div>
+            <div class="c-info"><h4>Dana Cole <span class="time">2h ago</span></h4><p>Sounds good — see you Saturday at the reading circle.</p></div>
+            <span class="unread">1</span>
+          </button>
+          <button class="conv" type="button" data-thread="leo">
+            <div class="avatar av-purple">LP</div>
+            <div class="c-info"><h4>Leo Park <span class="time">Yesterday</span></h4><p>I sent the builder notes, check the group files.</p></div>
+          </button>
+          <button class="conv" type="button" data-thread="ana">
+            <div class="avatar av-teal">ARU</div>
+            <div class="c-info"><h4>Ana Ruiz <span class="time">2 days ago</span></h4><p>Welcome to the Disclosure Network!</p></div>
+          </button>
+        </div>
+        <div class="msg-thread">
+          <div class="t-head"><div class="avatar av-orange">DC</div><div><h4>Dana Cole</h4><div class="sub">CTPSci Readers · Online</div></div></div>
+          <div class="msg-body" id="msgBody">
+            <div class="bubble them">Hi Alex — are you coming to the reading circle on Saturday?<span class="b-time">10:12 AM</span></div>
+            <div class="bubble me">Yes — I'll be there. I finished the Phase I notes.<span class="b-time">10:14 AM</span></div>
+            <div class="bubble them">Great — we added six new questions to the list.<span class="b-time">10:15 AM</span></div>
+            <div class="bubble me">I'll bring the notes for anyone catching up.<span class="b-time">10:16 AM</span></div>
+            <div class="bubble them">Sounds good — see you Saturday at the reading circle.<span class="b-time">10:18 AM</span></div>
+          </div>
+          <div class="msg-input">
+            <input type="text" placeholder="Write a message... (sample only)" aria-label="Write a message (sample only)">
+            <button type="button">Send</button>
+          </div>
+        </div>
+      </div>
+      <p class="fine">Sample only — messages don't send. No account, no back end yet.</p>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="view" id="view-notifications" hidden>
+      <div class="view-head"><h1>Notifications</h1><p>What's new for you — sample data.</p></div>
+      <div class="card">
+        <div class="notif"><span class="dot"></span><div><p><b>Sam Okafor</b> posted a project update in <b>CTPSci Reading Circle</b>.</p><div class="time">2h ago</div></div></div>
+        <div class="notif"><span class="dot"></span><div><p><b>Dana Cole</b> sent you a message.</p><div class="time">2h ago</div></div></div>
+        <div class="notif"><span class="dot"></span><div><p><b>Disclosure Network</b> added six items to the reading list.</p><div class="time">5h ago</div></div></div>
+        <div class="notif"><span class="dot"></span><div><p><b>Rin Tanaka</b> joined Club CTP — say hello.</p><div class="time">Yesterday</div></div></div>
+        <div class="notif"><span class="dot read"></span><div><p><b>CTP Energy Builders</b> has a new event: Disclosure Movie Night, Fri Dec 18.</p><div class="time">2 days ago</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT -->
+  <aside class="app-col-right">
+    <div class="card">
+      <h2>People to Connect With</h2>
+      <div class="person"><div class="avatar av-orange">DC</div><div class="info"><h4>Dana Cole</h4><div class="sub">CTPSci Readers · 12 mutual</div></div><button class="connect" type="button">Connect</button></div>
+      <div class="person"><div class="avatar av-purple">LP</div><div class="info"><h4>Leo Park</h4><div class="sub">CTP Energy Builders · 8 mutual</div></div><button class="connect" type="button">Connect</button></div>
+      <div class="person"><div class="avatar av-teal">ARU</div><div class="info"><h4>Ana Ruiz</h4><div class="sub">Disclosure Network · 21 mutual</div></div><button class="connect" type="button">Connect</button></div>
+    </div>
+    <div class="card">
+      <h2>Upcoming CTP Events</h2>
+      <div class="event"><div class="when">Sat, Dec 12 · 10:00 AM</div><h4>CTPSci Reading Circle — Phase I notes</h4><div class="going">Online · 48 going</div></div>
+      <div class="event"><div class="when">Fri, Dec 18 · 7:00 PM</div><h4>Disclosure Movie Night</h4><div class="going">Online · 112 going</div></div>
+      <div class="event"><div class="when">Mon, Dec 21 · 6:00 PM</div><h4>New Member Welcome</h4><div class="going">Online · 36 going</div></div>
+    </div>
+  </aside>
+</main>
+
+
+
+
+
+
+
+</div><footer class=site-foot><span><b>Club CTP<sup class=tm>™</sup></b> — the membership community of the CTPVerse, by CTP Energy.</span>
+<span>Home: <a href=https://club-ctp.github.io/ target=_blank rel=noopener>club-ctp.github.io</a></span>
+<span>Contact: <a href=mailto:info@ctp-energy.com>info@ctp-energy.com</a></span>
+<span>Investors: <a href=mailto:investors@ctp-energy.com>investors@ctp-energy.com</a></span>
+<span>Media: <a href=mailto:media@ctp-energy.com>media@ctp-energy.com</a></span>
+<span style=margin-left:auto>Conscious Translational Physics · CTP Energy</span></footer></div><script src=/js/main.js defer></script>
+<script>
+(function(){
+  var layout=document.getElementById('layout');
+  var views={wall:'view-wall',network:'view-network',groups:'view-groups',messages:'view-messages',notifications:'view-notifications'};
+  function show(name){
+    var key=views[name]||'view-wall';
+    Object.keys(views).forEach(function(k){document.getElementById(views[k]).hidden=(views[k]!==key);});
+    document.querySelectorAll('nav .nav-btn[data-nav]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-nav')===name);});
+    layout.classList.toggle('msg-mode',name==='messages');
+    if(location.hash.slice(1)!==name){history.replaceState(null,'','#'+name);}
+    window.scrollTo({top:0});
+  }
+  /* Deep links: #wall, #network, #groups, #messages, #notifications */
+  show((location.hash||'#wall').slice(1));
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1));});
+  document.querySelectorAll('[data-nav]').forEach(function(el){
+    el.addEventListener('click',function(ev){ev.preventDefault();show(el.getAttribute('data-nav'));});
+  });
+
+  /* Connect buttons -> Pending (sample only) */
+  document.querySelectorAll('.connect').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(btn.classList.contains('done'))return;
+      btn.classList.add('done');btn.textContent='Pending';
+    });
+  });
+  /* Group Join buttons -> Joined (sample only) */
+  document.querySelectorAll('.join-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(btn.classList.contains('joined'))return;
+      btn.classList.add('joined');btn.textContent='Joined';
+    });
+  });
+  /* Start a Post -> prepends to the Wall feed (sample only, resets on reload) */
+  var postBtn=document.getElementById('postBtn'),composer=document.getElementById('composer'),feed=document.getElementById('feed');
+  postBtn.addEventListener('click',function(){
+    var text=(composer.value||'').trim();
+    if(!text)return;
+    var art=document.createElement('article');art.className='post';
+    var tag=document.createElement('span');tag.className='tag';tag.textContent='MEMBER POST';art.appendChild(tag);
+    var who=document.createElement('div');who.className='who';
+    who.innerHTML='<div class="avatar av-blue">AR</div><div><h4>Alex Rivers</h4><div class="sub">Explorer Member · Just now</div></div>';
+    art.appendChild(who);
+    var p=document.createElement('p');p.textContent=text;art.appendChild(p);
+    var acts=document.createElement('div');acts.className='actions';
+    acts.innerHTML='<span>Resonate · 0</span><span>Comment · 0</span><span>Share</span>';
+    art.appendChild(acts);
+    feed.insertBefore(art,feed.firstChild);
+    composer.value='';
+  });
+  /* Messages: switching conversation highlights it (sample threads stay as built) */
+  document.querySelectorAll('.conv').forEach(function(c){
+    c.addEventListener('click',function(){
+      document.querySelectorAll('.conv').forEach(function(x){x.classList.remove('active');});
+      c.classList.add('active');
+    });
+  });
+})();
+</script></body></html>
