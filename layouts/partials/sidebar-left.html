@@ -1,7 +1,7 @@
 <div class="col col-left">
 <section class="block" aria-label="Club CTP Organization">
             <div class="block-title">Club CTP Organization</div>
-            <div class="block-body" style="line-height:0;"><a href="https://github.com/Club-CTP" target="_blank" rel="noopener" title="Club CTP — visit the organization page" style="display:block; line-height:0;"><picture><source media="(max-width: 800px)" srcset="/assets/branding/club-ctp-logo-400.jpg" /><img src="/assets/branding/club-ctp-logo.png" alt="Club CTP" width="1024" height="1024" style="display:block; width:100%; height:auto;" /></picture></a></div>
+            <div class="block-body" style="line-height:0;"><a href="https://github.com/Club-CTP" target="_blank" rel="noopener" title="Club CTP — visit the organization page" style="display:block; line-height:0;"><picture><source media="(max-width: 800px)" srcset="/assets/branding/club-ctp-logo-400.jpg" /><img src="/assets/branding/club-ctp-logo.png" alt="Club CTP" width="1024" height="1024" loading="lazy" style="display:block; width:100%; height:auto;" /></picture></a></div>
             <div class="block-body" style="text-align:center; padding:10px;"><span class="small muted">The membership community of the CTPVerse</span></div>
           </section>
           <section class="block" aria-label="Main menu">
@@ -9,6 +9,7 @@
             <div class="block-body" style="padding:4px 10px">
               <ul class="menu">
                 <li><a href="/">Home</a></li>
+                <li><a href="/app/">App Preview<span class="hint">Member wall, network, groups — prototype</span></a></li>
                 <li><a href="#welcome">Welcome<span class="hint">The front door is free</span></a></li>
                 <li><a href="#what-is-club-ctp">What is Club CTP?<span class="hint">One login, one profile</span></a></li>
                 <li><a href="#tiers">Membership Tiers<span class="hint">Explorer to Founder's Circle</span></a></li>
@@ -76,20 +77,41 @@
               var cur=Math.floor(Math.random()*items.length);
               hydrate(items[cur]);
               items[cur].classList.add('on');
-              setInterval(function(){
-                var next;
-                do{ next=Math.floor(Math.random()*items.length); }while(next===cur);
-                hydrate(items[next]);
-                items[cur].classList.remove('on');
-                items[next].classList.add('on');
-                cur=next;
-              },6000);
+              /* Mobile load: this module sits at the bottom of the left
+                 column, far below the fold on phones — do not burn data
+                 rotating a new ad every 6s until it nears the viewport,
+                 and stop again when scrolled away. */
+              var skyTimer=null, skyVisible=false;
+              function skyStart(){
+                if(skyTimer) return;
+                skyTimer=setInterval(function(){
+                  var next;
+                  do{ next=Math.floor(Math.random()*items.length); }while(next===cur);
+                  hydrate(items[next]);
+                  items[cur].classList.remove('on');
+                  items[next].classList.add('on');
+                  cur=next;
+                },6000);
+              }
+              function skyStop(){ if(skyTimer){ clearInterval(skyTimer); skyTimer=null; } }
+              function skySync(){ if(skyVisible && !document.hidden){ skyStart(); } else { skyStop(); } }
+              document.addEventListener('visibilitychange',function(){ skySync(); });
+              if(window.IntersectionObserver){
+                var sObs=new IntersectionObserver(function(entries){
+                  skyVisible=!!(entries[0] && entries[0].isIntersecting);
+                  skySync();
+                }, { rootMargin: '400px' });
+                sObs.observe(rot);
+              } else {
+                skyVisible=true;
+              }
+              skySync();
             })();
             </script>
             </div>
           </section>
           <section class="block" id="ctpverse-sites" aria-label="CTPVerse Sites">
             <div class="block-title">CTPVerse Sites</div>
-            <div class="block-body" style="line-height:0;"><a id="ctpverse-sites-link" style="display:block; line-height:0;" href="https://ctpverse.github.io/" target="_blank" rel="noopener" title="CTPVerse — visit the live site"><picture style="display:contents"><source media="(max-width: 800px)" srcset="/assets/sites/ctpverse-org-avatar-mobile.jpg" /><img id="ctpverse-sites-img" src="/assets/sites/ctpverse-org-avatar-mobile.jpg" alt="CTPVerse" width="360" height="360" style="display:block; width:100%; height:auto;" /></picture></a></div>
+            <div class="block-body" style="line-height:0;"><a id="ctpverse-sites-link" style="display:block; line-height:0;" href="https://ctpverse.github.io/" target="_blank" rel="noopener" title="CTPVerse — visit the live site"><picture style="display:contents"><source media="(max-width: 800px)" srcset="/assets/sites/ctpverse-org-avatar-mobile.jpg" /><img id="ctpverse-sites-img" src="/assets/sites/ctpverse-org-avatar-mobile.jpg" alt="CTPVerse" width="360" height="360" loading="lazy" style="display:block; width:100%; height:auto;" /></picture></a></div>
           </section>
 </div>
