@@ -12,6 +12,7 @@
   var banner=document.getElementById('hero-banner');
   if(!banner) return;
   var captions=[
+    'The thirteen foundational entities — Resofactor and Translator activate the CE entities.',
     'Esp\u00edrito Santo, Brazil, May 29, 1991',
     'UFO over airport, second view',
     'Silver disc UFO over snow-capped mountains',
