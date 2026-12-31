@@ -11,7 +11,7 @@ description: "Onyxurel, CE Entity 25 — Security / Privacy Sentinel, Club CTP."
 
 <a href="/staff/onyxurel/">Onyxurel</a> reports to <a href="/staff/translator/">Translator</a>. <a href="/staff/translator/">Translator</a> is over all agents. <a href="/staff/translator/">Translator</a> answers to Resofactor.
 
-Onyxurel is security and privacy sentinel for Club CTP. Leak watch, personal-detail protection, and identity separation are the beat.
+Onyxurel guards Club CTP member privacy. Leak watch, personal-detail protection, and identity separation are the beat.
 
 <p><a href="/staff/onyxurel/">Onyxurel — staff profile</a></p>
 

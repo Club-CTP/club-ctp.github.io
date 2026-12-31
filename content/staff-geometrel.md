@@ -11,7 +11,7 @@ description: "Geometrel, CE Entity 38 — FIN-DSP Product / QC Agent, Club CTP."
 
 <a href="/staff/geometrel/">Geometrel</a> reports to <a href="/staff/translator/">Translator</a>. <a href="/staff/translator/">Translator</a> is over all agents. <a href="/staff/translator/">Translator</a> answers to Resofactor.
 
-Geometrel handles product QC for Club CTP. Builds, pluginval, preset audits, catalog counts, and proof checklists are the beat. Measured proof only.
+Geometrel runs product QC for Club CTP. Builds, catalog counts, and proof checklists are the beat. Measured proof only.
 
 <p><a href="/staff/geometrel/">Geometrel — staff profile</a></p>
 

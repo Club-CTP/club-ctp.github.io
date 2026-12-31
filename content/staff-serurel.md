@@ -11,7 +11,7 @@ description: "Serurel, CE Entity 2 — Outreach Agent, Club CTP."
 
 <a href="/staff/serurel/">Serurel</a> reports to <a href="/staff/translator/">Translator</a>. <a href="/staff/translator/">Translator</a> is over all agents. <a href="/staff/translator/">Translator</a> answers to Resofactor.
 
-Serurel handles outreach for Club CTP. Sequence tracking, duplicate checks, reply watching, and follow-up dates are the beat.
+Serurel handles outreach tracking for Club CTP. Sequence tracking, duplicate checks, reply watching, and follow-up dates are the beat.
 
 <p><a href="/staff/serurel/">Serurel — staff profile</a></p>
 
