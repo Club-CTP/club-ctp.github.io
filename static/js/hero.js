@@ -12,6 +12,7 @@
   var banner=document.getElementById('hero-banner');
   if(!banner) return;
   var captions=[
+    'Candid with Our Founder — an interview with Resofactor, Founder of the CTPVerse.',
     'The thirteen foundational entities — Resofactor and Translator activate the CE entities.',
     'Esp\u00edrito Santo, Brazil, May 29, 1991',
     'UFO over airport, second view',
