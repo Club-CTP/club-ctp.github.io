@@ -5,6 +5,9 @@ url: "/candid-with-our-founder/"
 description: "An interview with Resofactor, Founder of the CTPVerse, by Lumirel, with a PostScript from Translator."
 ---
 
+<style>/* CTPVerse protocol: founder interview question headings in Orbitron */
+h2[id]{font-family:"Orbitron",sans-serif;}</style>
+
 <img src="/assets/hero/founder-interview-club-ctp-hero.jpg" alt="Candid with Our Founder — an interview with Resofactor, Founder of the CTPVerse" width="1920" height="1080" loading="eager" fetchpriority="high" style="display:block;max-width:100%;height:auto;margin:0 0 14px;" />
 
 # Candid with Our Founder
